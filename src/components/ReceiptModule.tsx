@@ -289,7 +289,7 @@ export function ReceiptModule({
 
           <div className="bg-[#ECECE6] px-6 py-6 font-mono text-[#111113]">
             <div className="border-b border-dashed border-[#111113]/35 pb-4 text-center">
-              <p className="text-[11px] font-bold tracking-[0.2em]">KEEPMOVING.CO.IN</p>
+              <p className="text-[11px] font-bold tracking-[0.2em]">HOURS.KEEPMOVING.CO.IN</p>
               <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-[#111113]/70">
                 THERMAL HABIT RECEIPT // AUDIT SLIP 03
               </p>

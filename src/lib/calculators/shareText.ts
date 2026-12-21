@@ -47,7 +47,7 @@ export function buildPlainTextSummary(params: ShareTextParams): string {
   const money = (v: number, decimals = 0) =>
     privacyOn ? redacted : formatMoney(v, currency, { decimals });
 
-  const footer = '\nGenerated locally on KeepMoving.co.in (zero cloud)';
+  const footer = '\nGenerated locally on hours.keepmoving.co.in (zero cloud)';
 
   if (module === 'wage') {
     return [

@@ -1,5 +1,5 @@
-export const BRAND_DOMAIN = 'keepmoving.co.in';
-export const BRAND_URL = 'https://keepmoving.co.in';
+export const BRAND_DOMAIN = 'hours.keepmoving.co.in';
+export const BRAND_URL = 'https://hours.keepmoving.co.in';
 
 export type ThemeId =
   | 'monochrome-white'

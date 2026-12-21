@@ -168,7 +168,7 @@ function drawObsidianCard(
   ctx.fillRect(innerX, y - 14, 14, 14);
   ctx.fillStyle = '#F2F2EE';
   ctx.font = '700 24px "JetBrains Mono", monospace';
-  ctx.fillText('KEEPMOVING.CO.IN', innerX + 28, y + 2);
+  ctx.fillText('HOURS.KEEPMOVING.CO.IN', innerX + 28, y + 2);
 
   ctx.textAlign = 'right';
   ctx.fillStyle = privacyOn ? '#FFB800' : '#8C8C91';
@@ -880,7 +880,7 @@ function drawObsidianCard(
   ctx.fillText('RUN YOUR OWN FREE · 100% LOCAL', innerX, footerY);
   ctx.textAlign = 'right';
   ctx.fillStyle = '#00E599';
-  ctx.fillText('KEEPMOVING.CO.IN →', innerRight, footerY);
+  ctx.fillText('HOURS.KEEPMOVING.CO.IN →', innerRight, footerY);
   ctx.textAlign = 'left';
 }
 
@@ -927,7 +927,7 @@ function drawThermalSlipCard(
   ctx.fillStyle = '#111113';
   ctx.textAlign = 'center';
   ctx.font = '700 28px "JetBrains Mono", monospace';
-  ctx.fillText('KEEPMOVING.CO.IN', width / 2, y);
+  ctx.fillText('HOURS.KEEPMOVING.CO.IN', width / 2, y);
   y += 34;
   ctx.fillStyle = '#525258';
   ctx.font = '600 18px "JetBrains Mono", monospace';
@@ -1133,7 +1133,7 @@ function drawThermalSlipCard(
   ctx.textAlign = 'center';
   ctx.fillStyle = '#111113';
   ctx.font = '700 17px "JetBrains Mono", monospace';
-  ctx.fillText('TRY YOUR OWN NUMBERS → KEEPMOVING.CO.IN', width / 2, barY + 80);
+  ctx.fillText('TRY YOUR OWN NUMBERS → HOURS.KEEPMOVING.CO.IN', width / 2, barY + 80);
   ctx.fillStyle = '#525258';
   ctx.font = '500 13px "JetBrains Mono", monospace';
   ctx.fillText('100% LOCAL · NO ACCOUNTS · ZERO CLOUD', width / 2, barY + 104);

@@ -60,7 +60,7 @@ export function BootCurtain({ onComplete }: BootCurtainProps) {
       <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between border-b border-slate-200/80 pb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-slate-500 dark:border-white/10 dark:text-neutral-400">
         <span className="inline-flex items-center gap-2.5">
           <BrandMark className="h-4 w-4 text-brand" />
-          <span>KEEPMOVING.CO.IN</span>
+          <span>HOURS.KEEPMOVING.CO.IN</span>
         </span>
         <span>LOCAL SESSION · ZERO CLOUD</span>
       </div>

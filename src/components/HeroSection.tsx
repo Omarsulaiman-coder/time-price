@@ -306,7 +306,7 @@ export function HeroSection({
               </div>
 
               <div className="relative z-10 mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3.5 text-[11px] font-mono text-neutral-400">
-                <span>keepmoving.co.in · Local Diagnostics</span>
+                <span>hours.keepmoving.co.in · Local Diagnostics</span>
                 <span className="text-emerald-400">Zero Server Calls</span>
               </div>
             </div>
