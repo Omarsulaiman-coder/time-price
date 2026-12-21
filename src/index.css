@@ -1,0 +1,557 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-editorial: "Instrument Serif", Georgia, serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-brand: var(--brand);
+  --color-brand-fg: var(--brand-fg);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+}
+
+/* ==========================================================================
+   KEEPMOVING MULTI-THEME ARCHITECTURAL TOKEN SYSTEM (7 PRESETS)
+   ========================================================================== */
+
+:root,
+html[data-theme="monochrome-black"] {
+  --canvas: #000000;
+  --surface: #0a0a0a;
+  --surface-2: #141414;
+  --brand: #ffffff;
+  --brand-fg: #000000;
+  --brand-hover: #e5e5e5;
+  --brand-soft: rgba(255, 255, 255, 0.1);
+  --brand-rgb: 255, 255, 255;
+  --grid-rgb: 255, 255, 255;
+  --spotlight-alpha: 0.085;
+}
+
+html[data-theme="monochrome-white"] {
+  --canvas: #ffffff;
+  --surface: #f7f7f7;
+  --surface-2: #efefef;
+  --brand: #000000;
+  --brand-fg: #ffffff;
+  --brand-hover: #262626;
+  --brand-soft: rgba(0, 0, 0, 0.07);
+  --brand-rgb: 0, 0, 0;
+  --grid-rgb: 15, 23, 42;
+  --spotlight-alpha: 0.055;
+}
+
+html[data-theme="precision-light"] {
+  --canvas: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --brand: #2563eb;
+  --brand-fg: #ffffff;
+  --brand-hover: #1d4ed8;
+  --brand-soft: rgba(37, 99, 235, 0.1);
+  --brand-rgb: 37, 99, 235;
+  --grid-rgb: 15, 23, 42;
+  --spotlight-alpha: 0.06;
+}
+
+html[data-theme="indigo-light"] {
+  --canvas: #f5f6fa;
+  --surface: #ffffff;
+  --surface-2: #eef0f7;
+  --brand: #4f46e5;
+  --brand-fg: #ffffff;
+  --brand-hover: #4338ca;
+  --brand-soft: rgba(79, 70, 229, 0.1);
+  --brand-rgb: 79, 70, 229;
+  --grid-rgb: 30, 27, 75;
+  --spotlight-alpha: 0.06;
+}
+
+html[data-theme="obsidian-dark"] {
+  --canvas: #020617;
+  --surface: #0b1120;
+  --surface-2: #162033;
+  --brand: #3b82f6;
+  --brand-fg: #ffffff;
+  --brand-hover: #2563eb;
+  --brand-soft: rgba(59, 130, 246, 0.15);
+  --brand-rgb: 59, 130, 246;
+  --grid-rgb: 148, 163, 184;
+  --spotlight-alpha: 0.11;
+}
+
+html[data-theme="emerald-dark"] {
+  --canvas: #03110d;
+  --surface: #071b16;
+  --surface-2: #0d2b23;
+  --brand: #10b981;
+  --brand-fg: #03110d;
+  --brand-hover: #059669;
+  --brand-soft: rgba(16, 185, 129, 0.14);
+  --brand-rgb: 16, 185, 129;
+  --grid-rgb: 16, 185, 129;
+  --spotlight-alpha: 0.11;
+}
+
+html[data-theme="amber-dark"] {
+  --canvas: #0c0a09;
+  --surface: #171412;
+  --surface-2: #241f1c;
+  --brand: #f59e0b;
+  --brand-fg: #0c0a09;
+  --brand-hover: #d97706;
+  --brand-soft: rgba(245, 158, 11, 0.15);
+  --brand-rgb: 245, 158, 11;
+  --grid-rgb: 245, 158, 11;
+  --spotlight-alpha: 0.1;
+}
+
+/* ==========================================================================
+   KEYFRAMES & TYPOGRAPHIC REVEALS
+   ========================================================================== */
+
+@keyframes kmMaskRise {
+  from {
+    opacity: 0;
+    transform: translateY(108%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kmStageFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kmLaserScan {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes kmShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--canvas);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--canvas);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+/* ==========================================================================
+   KEEPMOVING AWWWARDS ARCHITECTURAL SURFACES, GRIDS & SPOTLIGHTS
+   ========================================================================== */
+
+.km-ease {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.km-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(var(--grid-rgb), 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--grid-rgb), 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.km-hero-grid-glow {
+  background: radial-gradient(
+    520px circle at var(--hx, -500px) var(--hy, -500px),
+    rgba(var(--brand-rgb), 0.14),
+    transparent 65%
+  );
+  transition: opacity 250ms ease;
+}
+
+.km-hero-grid-nodes {
+  background-image: radial-gradient(circle, rgba(var(--brand-rgb), 0.38) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(
+    420px circle at var(--hx, -500px) var(--hy, -500px),
+    rgba(0, 0, 0, 0.9),
+    transparent 70%
+  );
+}
+
+.km-hero-spotlight {
+  background: radial-gradient(
+    680px circle at var(--hx, 20%) var(--hy, 20%),
+    rgba(var(--brand-rgb), 0.065),
+    transparent 72%
+  );
+}
+
+.km-hero-spotlight-core {
+  background: radial-gradient(
+    260px circle at var(--hx, -500px) var(--hy, -500px),
+    rgba(var(--brand-rgb), 0.085),
+    transparent 75%
+  );
+}
+
+.km-spotlight-surface {
+  position: relative;
+}
+
+.km-spotlight-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    380px circle at var(--mx, -400px) var(--my, -400px),
+    rgba(var(--brand-rgb), var(--spotlight-alpha)),
+    transparent 68%
+  );
+  z-index: 1;
+}
+
+.km-grad-card {
+  border: 1px solid rgba(var(--grid-rgb), 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 18px 40px -24px rgba(0, 0, 0, 0.35);
+}
+
+html:not(.dark) .km-grad-card {
+  box-shadow: 0 14px 32px -26px rgba(15, 23, 42, 0.18);
+}
+
+.km-grad-card-dark {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 24px 60px -24px rgba(0, 0, 0, 0.72);
+}
+
+.km-tilt-frame {
+  transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.km-hairline-sweep {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(var(--brand-rgb), 0.55),
+    transparent
+  );
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.km-editorial-shimmer {
+  font-style: italic;
+  background: linear-gradient(110deg, currentColor 20%, rgba(var(--brand-rgb), 1) 50%, currentColor 80%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: kmShimmer 7s ease-in-out infinite;
+}
+
+.km-kinetic-label {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  height: 1.25em;
+  overflow: hidden;
+  line-height: 1.25em;
+}
+
+.km-kinetic-label > span {
+  display: block;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .km-kinetic-label > span {
+  transform: translateY(-100%);
+}
+
+/* Masked hero display reveal */
+.km-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.km-line-rise-1 {
+  display: block;
+  animation: kmMaskRise 540ms cubic-bezier(0.77, 0, 0.175, 1) 40ms both;
+}
+
+.km-line-rise-2 {
+  display: block;
+  animation: kmMaskRise 600ms cubic-bezier(0.77, 0, 0.175, 1) 120ms both;
+}
+
+.km-line-rise-3 {
+  display: block;
+  animation: kmMaskRise 640ms cubic-bezier(0.77, 0, 0.175, 1) 200ms both;
+}
+
+.km-stage-enter {
+  animation: kmStageFade 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Amber-hatched DOM redaction block (NEVER uses CSS blur) */
+.km-redacted {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08em 0.42em;
+  border-radius: 6px;
+  border: 1px solid rgba(245, 158, 11, 0.6);
+  color: #f59e0b;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(245, 158, 11, 0.16),
+    rgba(245, 158, 11, 0.16) 5px,
+    rgba(245, 158, 11, 0.04) 5px,
+    rgba(245, 158, 11, 0.04) 10px
+  );
+  user-select: none;
+}
+
+html:not(.dark) .km-redacted {
+  color: #b45309;
+  border-color: rgba(180, 83, 9, 0.55);
+}
+
+/* Horizontal laser scanline sweep for Wage SCAN CTA */
+.km-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ef4444, #ef4444, transparent);
+  box-shadow: 0 0 18px 3px rgba(239, 68, 68, 0.55);
+  pointer-events: none;
+  z-index: 25;
+  animation: kmLaserScan 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Authentic serrated thermal receipt edges */
+.km-thermal-edge-top {
+  height: 10px;
+  width: 100%;
+  background:
+    linear-gradient(-45deg, #ecece6 5px, transparent 0),
+    linear-gradient(45deg, #ecece6 5px, transparent 0);
+  background-size: 10px 10px;
+  background-repeat: repeat-x;
+}
+
+.km-thermal-edge-bottom {
+  height: 10px;
+  width: 100%;
+  background:
+    linear-gradient(-135deg, #ecece6 5px, transparent 0),
+    linear-gradient(135deg, #ecece6 5px, transparent 0);
+  background-size: 10px 10px;
+  background-repeat: repeat-x;
+}
+
+/* Subtle ambient hero aura tuned to the active theme brand token */
+.km-hero-aurora {
+  background:
+    radial-gradient(64% 58% at 14% 18%, rgba(var(--brand-rgb), 0.11), transparent 72%),
+    radial-gradient(48% 54% at 86% 24%, rgba(244, 63, 94, 0.08), transparent 70%),
+    radial-gradient(44% 46% at 72% 88%, rgba(16, 185, 129, 0.06), transparent 72%);
+}
+
+html:not(.dark) .km-hero-aurora {
+  background:
+    radial-gradient(62% 58% at 12% 14%, rgba(var(--brand-rgb), 0.08), transparent 70%),
+    radial-gradient(46% 52% at 88% 22%, rgba(244, 63, 94, 0.05), transparent 68%),
+    radial-gradient(42% 44% at 68% 90%, rgba(16, 185, 129, 0.05), transparent 70%);
+}
+
+/* Subtle diagonal architectural hatch texture for dark instrument banners */
+.km-hatch-surface {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.03),
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 12px
+  );
+}
+
+/* Crisp compositor-only lift for bento diagnostic instruments */
+.km-bento-card {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease;
+  will-change: transform;
+}
+
+.km-bento-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(var(--brand-rgb), 0.36);
+}
+
+html:not(.dark) .km-bento-card:hover {
+  border-color: rgba(var(--brand-rgb), 0.42);
+}
+
+/* Authentic miniature serrated thermal receipt edges for Bento card 03 */
+.km-mini-receipt-edge-top {
+  height: 7px;
+  width: 100%;
+  background:
+    linear-gradient(-45deg, #f3f2ec 3.5px, transparent 0),
+    linear-gradient(45deg, #f3f2ec 3.5px, transparent 0);
+  background-size: 7px 7px;
+  background-repeat: repeat-x;
+}
+
+.km-mini-receipt-edge-bottom {
+  height: 7px;
+  width: 100%;
+  background:
+    linear-gradient(-135deg, #f3f2ec 3.5px, transparent 0),
+    linear-gradient(135deg, #f3f2ec 3.5px, transparent 0);
+  background-size: 7px 7px;
+  background-repeat: repeat-x;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .km-line-rise-1,
+  .km-line-rise-2,
+  .km-line-rise-3,
+  .km-stage-enter,
+  .km-scanline,
+  .km-editorial-shimmer {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .km-tilt-frame,
+  .km-bento-card {
+    transform: none !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+    size: auto;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .km-arch-grid,
+  .km-hero-grid-glow,
+  .km-hero-grid-nodes,
+  .km-hero-spotlight,
+  .km-hero-spotlight-core,
+  .km-hairline-sweep {
+    display: none !important;
+  }
+
+  .km-stage-enter,
+  .km-grad-card,
+  .km-grad-card-dark,
+  section,
+  article {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  .km-redacted {
+    border: 1.5px solid #b45309 !important;
+    color: #b45309 !important;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(245, 158, 11, 0.22),
+      rgba(245, 158, 11, 0.22) 5px,
+      rgba(245, 158, 11, 0.06) 5px,
+      rgba(245, 158, 11, 0.06) 10px
+    ) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
