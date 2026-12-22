@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { ArrowUpRight, Check, Copy, Eye, FileDown, FileText, Link2, Lock, ShieldCheck, X } from 'lucide-react';
 import type { PageId } from '../lib/calculators/types.ts';
 import { buildToolShareUrl, LEAD_CAMPAIGN_LINKS } from '../lib/routing.ts';
+import { SupporterTipCard } from './MonetizationBlocks.tsx';
 
 const GUIDE_PAGES = [
   { page: 1, label: 'Cover & Controls', src: '/guide-pages/page-1.png?v=2' },
@@ -234,6 +235,8 @@ export function ProtocolPage({ onOpenFocusedTool }: ProtocolPageProps = {}) {
           </p>
         </section>
       </div>
+
+      <SupporterTipCard />
 
       {/* Section 06 · Single-Tool Direct Share Links (Lead With One Tool) */}
       <section className="km-grad-card rounded-2xl bg-surface p-6 sm:p-7">

@@ -17,6 +17,7 @@ import { CURRENCY_META, SUPPORTED_CURRENCIES, sanitizeCurrencyCode } from '../li
 import type { CurrencyCode, DistanceUnit, PageId, VerdictTone } from '../lib/calculators/types.ts';
 import { buildToolShareUrl } from '../lib/routing.ts';
 import { playSynthCue } from '../lib/audio.ts';
+import { ContextualPartnerCard, StaticSponsorSlot } from './MonetizationBlocks.tsx';
 
 interface PageShellProps {
   pageId: Exclude<PageId, 'home'>;
@@ -451,6 +452,8 @@ export function PageShell({
       <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
         {children}
 
+        <ContextualPartnerCard pageId={pageId} />
+
         {/* Next-Step Funnel Banner back to KeepMoving.co.in */}
         {pageId !== 'protocol' && (
           <section
@@ -498,6 +501,10 @@ export function PageShell({
             </div>
           </section>
         )}
+
+        <div className="mt-6">
+          <StaticSponsorSlot />
+        </div>
 
         {/* Bottom Architectural Navigation (simplified in single-tool focus mode) */}
         <div className="no-print mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/80 pt-7 dark:border-white/10">
