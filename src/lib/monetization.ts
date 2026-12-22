@@ -30,103 +30,70 @@ export interface ContextualOffer {
 }
 
 export const TIP_JAR: TipJarConfig = {
-  enabled: true,
+  enabled: false,
   badge: 'ZERO-CLOUD SUPPORT',
   title: 'Keep KeepMoving Free & Tracker-Free',
   description:
-    'No logins, no ad networks, no analytics scripts. If these calculators saved you hours or exposed a leak, you can support ongoing development with a one-time tip.',
+    'No logins, no ad networks, no analytics scripts. Support ongoing development with a one-time tip.',
   ctaLabel: 'Leave a Tip',
-  url: 'https://sulaiman124.gumroad.com/',
+  url: '',
 };
 
 export const SPONSOR_SLOT: SponsorSlotConfig = {
-  enabled: true,
+  enabled: false,
   badge: 'OPEN SLOT',
   headline: 'Static Sponsor Slot \u00B7 Zero Tracking Pixels',
   tagline:
     'One monochrome plain-link placement for privacy tools, indie dev utilities, or focus apps. Flat monthly rate, zero third-party scripts.',
   ctaLabel: 'Inquire',
-  url: 'mailto:myworkstation330@gmail.com?subject=KeepMoving%20Static%20Sponsor%20Slot',
+  url: '',
   isPaidSponsor: false,
 };
 
 export const CONTEXTUAL_OFFERS: Partial<Record<PageId, ContextualOffer>> = {
   wage: {
-    enabled: true,
-    badge: 'GUIDE',
-    title: 'Money & Debt Command System',
-    description:
-      'Turn your real hourly wage into a concrete cash-flow and debt-elimination playbook.',
-    ctaLabel: 'View Guide',
-    url: 'https://sulaiman124.gumroad.com/l/money-debt-command',
-    sponsored: false,
-  },
-  buy: {
-    enabled: true,
-    badge: 'GUIDE',
-    title: 'Money & Debt Command System',
-    description:
-      'A structured spending and debt-reset framework for stopping impulse leaks before they compound.',
-    ctaLabel: 'View Guide',
-    url: 'https://sulaiman124.gumroad.com/l/money-debt-command',
-    sponsored: false,
-  },
-  subs: {
-    enabled: true,
-    badge: 'GUIDE',
-    title: 'Money & Debt Command System',
-    description:
-      'Audit recurring bleed and redirect reclaimed cash flow with a repeatable monthly system.',
-    ctaLabel: 'View Guide',
-    url: 'https://sulaiman124.gumroad.com/l/money-debt-command',
-    sponsored: false,
+    enabled: false,
+    badge: 'AFFILIATE',
+    title: 'Partner Tool',
+    description: 'Add a relevant finance or productivity partner URL and flip enabled to true.',
+    ctaLabel: 'Explore',
+    url: '',
+    sponsored: true,
   },
   phone: {
-    enabled: true,
-    badge: 'GUIDE',
-    title: '50 Handbook System',
-    description:
-      'Actionable daily protocols to cut frictionless screen time and reclaim deep-focus blocks.',
-    ctaLabel: 'View Handbook',
-    url: 'https://sulaiman124.gumroad.com/l/50-handbook-system',
-    sponsored: false,
+    enabled: false,
+    badge: 'AFFILIATE',
+    title: 'Focus & Screen-Time Partner',
+    description: 'Add a focus or app-blocker referral URL and flip enabled to true.',
+    ctaLabel: 'Explore',
+    url: '',
+    sponsored: true,
   },
   receipt: {
-    enabled: true,
-    badge: 'GUIDE',
-    title: '50 Handbook System',
-    description:
-      'Replace passive doomscrolling with structured habits you can actually sustain offline.',
-    ctaLabel: 'View Handbook',
-    url: 'https://sulaiman124.gumroad.com/l/50-handbook-system',
-    sponsored: false,
-  },
-  reclaim: {
-    enabled: true,
-    badge: 'GUIDE',
-    title: '50 Handbook System',
-    description:
-      'Pair your 30-day reclaim streak with concise, distraction-free execution playbooks.',
-    ctaLabel: 'View Handbook',
-    url: 'https://sulaiman124.gumroad.com/l/50-handbook-system',
-    sponsored: false,
+    enabled: false,
+    badge: 'AFFILIATE',
+    title: 'Focus & Screen-Time Partner',
+    description: 'Add a focus or app-blocker referral URL and flip enabled to true.',
+    ctaLabel: 'Explore',
+    url: '',
+    sponsored: true,
   },
   compare: {
     enabled: false,
     badge: 'AFFILIATE',
-    title: 'Partner Career / Focus Tool',
-    description: 'Replace with a relevant job-search or focus partner using a plain referral URL.',
+    title: 'Career Partner Tool',
+    description: 'Add a career or remote-work partner referral URL and flip enabled to true.',
     ctaLabel: 'Explore',
-    url: 'https://example.com/?via=keepmoving',
+    url: '',
     sponsored: true,
   },
   protocol: {
     enabled: false,
     badge: 'AFFILIATE',
     title: 'Zero-Log Privacy Stack Partner',
-    description: 'Replace with a privacy VPN, encrypted email, or password manager referral URL.',
+    description: 'Add a privacy VPN, encrypted email, or password manager referral URL and flip enabled to true.',
     ctaLabel: 'Explore',
-    url: 'https://example.com/?via=keepmoving',
+    url: '',
     sponsored: true,
   },
 };
